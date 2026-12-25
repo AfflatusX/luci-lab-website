@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shikan 止观 — See what's behind a thought</title>
+<meta name="description" content="Shikan is an AI self-reflection app for iPhone. Start with one small thing on your mind and talk it through. Over time, see how your own words connect, then try one small step. No daily writing.">
+<link rel="canonical" href="https://luci-lab.com/shikan/">
+<meta name="apple-itunes-app" content="app-id=6758331669">
+<link rel="icon" href="img/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Shikan","alternateName":"止观","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","description":"Shikan is an AI self-reflection app for iPhone. Start with one small thing on your mind and talk it through. Over time, see how your own words connect, then try one small step. No daily writing.","url":"https://luci-lab.com/shikan/","downloadUrl":"https://apps.apple.com/app/id6758331669","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Luci Lab LLC","url":"https://luci-lab.com/"}}
+</script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luci-lab.com/shikan/">
+<meta property="og:title" content="Shikan 止观 — See what's behind a thought">
+<meta property="og:description" content="Shikan is an AI self-reflection app for iPhone. Start with one small thing on your mind and talk it through. Over time, see how your own words connect, then try one small step. No daily writing.">
+<meta property="og:image" content="https://luci-lab.com/shikan/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:PuHuiTi;font-weight:300;font-display:swap;src:url(fonts/puhuiti-300.woff2?v=39602790) format("woff2")}
+@font-face{font-family:PuHuiTi;font-weight:400 700;font-display:swap;src:url(fonts/puhuiti-400.woff2?v=7ef477aa) format("woff2")}
+:root{--bg:#f5f5f0;--card:#ecece6;--ink:#3a3a3a;--mute:#77776f;--line:#dcdcd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 PuHuiTi,-apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:40px;height:40px;border-radius:9px;display:block}
+header b{font-weight:300;font-size:24px;line-height:1;letter-spacing:0;color:rgba(64,64,64,.75)}html.dark header b{font-weight:400;color:rgba(255,255,255,.6)}
+button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);border-radius:99px;padding:4px 14px;color:var(--ink);cursor:pointer}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:300;line-height:1.25}
+h1{margin-bottom:18px}h1,p{text-wrap:pretty}
+h2{font-size:30px;font-weight:300;margin-bottom:14px}
+p{color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:center;padding:72px 0}
+.row.flip{grid-template-columns:300px 1fr}.row.flip .txt{order:2}
+.cta{display:inline-block;margin-top:28px;padding:10px 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px;text-decoration:none}
+.cta:hover{opacity:.85}.avail{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+.phone{width:300px;border:9px solid #222;border-radius:46px;overflow:hidden;background:var(--bg);position:relative;box-shadow:0 24px 60px -30px #0006}
+.phone .screen{aspect-ratio:393/852;position:relative;overflow:hidden}
+.app{width:393px;height:852px;position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.72))}
+.layer{position:absolute;inset:0;opacity:0;overflow:hidden;background:var(--bg)}
+.layer i,.layer b,.layer s,.layer u,.layer img,.layer p{position:absolute;margin:0;padding:0;font-style:normal;text-decoration:none;box-sizing:border-box}
+.layer b{font-family:PuHuiTi,sans-serif;white-space:pre}.layer s{overflow:hidden}.layer div{position:absolute;left:0;top:0}
+.layer p{font-family:PuHuiTi,sans-serif;text-align:left}.layer p.typing::after{content:"";display:inline-block;width:2px;height:1.1em;vertical-align:-.2em;background:#9babb8}
+.app .finger{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;clip-path:circle(41%);scale:1.2;opacity:0;pointer-events:none;z-index:2}
+@font-face{font-family:MaterialIcons;src:url(fonts/icons.woff2)}
+.phone::before{z-index:3;content:"";position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:99px;background:#222}
+.phone span{z-index:3;font-family:-apple-system,sans-serif;position:absolute;top:10px;left:26px;font-size:12px;font-weight:600}
+.notes{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}
+.note{padding:72px 48px 72px 0}
+.note+.note:last-child{border-left:1px solid var(--line);padding:72px 0 72px 48px}
+.note.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-right:0}
+.note p+p,.note p~p{margin-top:12px}
+.note h2{text-wrap:balance}
+.note em{font-style:normal;color:var(--ink)}
+.note a{color:inherit;text-underline-offset:3px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.flow li{position:relative;padding-top:30px}
+.flow li::before{content:"";position:absolute;top:5px;left:50%;width:11px;height:11px;margin-left:-6px;border-radius:50%;background:var(--ink)}
+.flow li:last-child::before{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.flow li+li::after{content:"";position:absolute;top:10px;right:calc(50% + 14px);width:calc(100% - 28px);height:1px;background:var(--line)}
+.flow b{display:block;font-weight:400;font-size:15px}.flow small{display:block;color:var(--mute);font-size:13px;line-height:1.6;padding:2px 8px 0}
+.notes{gap:20px;padding:72px 0;margin-bottom:0}
+.note,.note+.note:last-child{display:flex;flex-direction:column;align-items:flex-start;padding:32px;border:1px solid var(--line);border-radius:20px}
+.note.wide{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:32px;border:1px solid var(--line)}
+.note h2{font-size:23px;line-height:1.45}.note p{font-size:15px}
+.note .flow b{font-size:14px}.note .flow small{font-size:12px;padding:2px 4px 0;text-wrap:balance}
+.journey{position:relative;width:100%}
+.note .flow li{padding-top:108px}.note .flow li::before{top:87px}.note .flow li+li::after{top:92px}
+.art{position:absolute;top:0;left:50%;width:80px;height:76px;margin-left:-40px;overflow:visible;fill:var(--ink)}
+.art,.flow li::before{transform-origin:50% 60%}
+@media(prefers-reduced-motion:no-preference){
+.flow li>*,.flow li::before{animation:turn 10.5s ease-in-out infinite}
+.art{animation:turn 10.5s ease-in-out infinite,breathe 10.5s ease-in-out infinite!important}
+.flow li:nth-child(2),.flow li:nth-child(2)::before,.flow li:nth-child(2) *{animation-delay:-7s!important}
+.flow li:nth-child(3),.flow li:nth-child(3)::before,.flow li:nth-child(3) *{animation-delay:-3.500s!important}}
+@keyframes turn{0%{opacity:.22}8%,29%{opacity:1}37%,100%{opacity:.22}}
+@keyframes breathe{0%{transform:scale(1)}10%{transform:scale(1.035)}17%{transform:scale(1.008)}25%{transform:scale(1.035)}35%,100%{transform:scale(1)}}
+@media(max-width:760px){.notes{grid-template-columns:1fr;gap:16px;padding:48px 0}.note,.note.wide,.note+.note:last-child{padding:24px}.note.wide{grid-template-columns:1fr;gap:28px}}
+.tabs{display:flex;gap:28px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{position:relative;border:0;border-radius:0;padding:0 0 6px;font-size:30px;font-weight:300;line-height:1.75;color:var(--mute);opacity:.55;transition:color .7s ease,opacity .7s ease}
+.tabs button[aria-selected=true]{color:var(--ink);opacity:1}
+html.dark .tabs button{font-weight:400}
+.tabs button::after{content:"";position:absolute;left:50%;width:20px;margin-left:-10px;bottom:0;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.tabs button.run::after{animation:fill var(--lasts,5s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.panels{display:grid}.panel{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .7s ease,visibility .7s}.panel.on{visibility:visible;opacity:1}
+h2.head{text-align:center;margin:0;padding:72px 0 0;font-size:clamp(32px,4.4vw,46px);line-height:1.25;text-wrap:balance}
+.row.hero{padding-bottom:0}.hero .pond{margin:16px auto -34px}.hero+h2.head{padding-top:8px}
+.close{text-align:center;padding:24px 0 96px}.close h2{margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.25;text-wrap:balance}.close .cta{margin-top:28px}
+.foot{margin-top:24px;padding:48px 0 40px;text-align:left;font-size:14px;line-height:1.7;color:var(--mute)}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot .mk{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--ink)}.foot .mk img{width:40px;height:40px;border-radius:9px;display:block}
+.foot p{margin:10px 0 0}
+.foot h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.foot nav a{display:block;width:fit-content;padding:4px 0;color:inherit;text-decoration:none}.foot nav a:hover{color:var(--ink)}
+.foot .legal{margin-top:48px;font-size:12px;text-align:center}.foot .legal p{margin-top:4px}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr 1fr 1fr;gap:28px 16px}.foot .who{grid-column:1/-1}}
+html.dark{--bg:#161616;--card:#222220;--ink:#e4e4de;--mute:#9a9a92;--line:#33332f;color-scheme:dark}
+.row.hero{grid-template-columns:1fr;text-align:center;padding:72px 0 96px;row-gap:0}.hero .txt{max-width:640px;margin:auto}
+.pond{display:block;width:100%;max-width:300px;height:auto;margin:40px auto 0;overflow:visible;color:#14140f;fill:currentColor}
+html.dark .pond{color:#deded6}
+.pond .drop,.pond .bloom,.pond .ripple{transform-origin:150px 62px}
+.pond .ripple{fill:none;stroke:currentColor;stroke-width:.9;opacity:.25}
+.pond .drop{opacity:0}.pond .bloom{opacity:.3}
+@media(prefers-reduced-motion:no-preference){
+.pond .drop{animation:fall 7s cubic-bezier(.5,0,1,1) infinite both}
+.pond .ripple{opacity:0;animation:ripple 7s ease-out infinite}.pond .r2{animation-delay:.4s}.pond .r3{animation-delay:.8s}
+.pond .bloom{opacity:0;animation:bloom 7s cubic-bezier(.2,.6,.4,1) infinite}.pond .b2{animation-delay:.25s}.pond .b3{animation-delay:.55s}}
+@keyframes fall{0%{transform:translateY(-52px) scale(.6,1.3);opacity:0}4%{opacity:1}12%{transform:none;opacity:1}13.5%,100%{transform:none;opacity:0}}
+@keyframes ripple{0%,12%{transform:scale(.1);opacity:0}16%{opacity:.5}55%,100%{transform:scale(1.15);opacity:0}}
+@keyframes bloom{0%,12%{transform:scale(.15);opacity:0}15%{opacity:.85}45%{opacity:.45}88%,100%{transform:scale(1);opacity:0}}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 13px;border-radius:99px;background:#e2e2da;font-size:15px;line-height:1;margin-bottom:20px}
+html.dark .tag{background:#2f2f2c}
+.tag.txtonly{padding-left:16px}
+.tag i{width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic-reflect{--i:url(img/tab_reflect_filled.png)}
+.ic-observe{--i:url(img/tab_observe_filled.png)}
+.ic-practice{--i:url(img/tab_practice_filled.png)}
+.row .txt h2{margin-bottom:12px}
+html.dark h1,html.dark h2{font-weight:400}
+html.dark .phone{border-color:#44443f;box-shadow:0 0 0 1px #6c6c64,0 30px 60px -24px #000,0 0 90px -12px rgba(228,228,215,.13)}html.dark .phone::before{background:#000}
+.talks{grid-template-columns:repeat(3,1fr);padding:40px 0 24px}
+.talk>div{width:100%}.talk .me{color:var(--ink)}.note.talk p~p{margin-top:12px}.talk .ask{padding-left:14px;border-left:2px solid var(--line)}
+.talk small{display:block;margin:22px 0 0;font-size:12px;color:var(--mute)}.note.talk .found{margin-top:4px;color:var(--ink);font-size:18px;line-height:1.6}
+.same{text-align:center;padding-top:16px}.versus h3{font-size:18px;font-weight:400;color:var(--ink)}
+.versus dt{margin-top:18px;font-size:12px;color:var(--mute)}.versus dd{font-size:15px;line-height:1.7;color:var(--mute)}
+.versus .ours{background:var(--card)}.versus .ours dd{color:var(--ink)}
+@media(min-width:761px){.versus{grid-template-columns:1fr 1fr 1.35fr}}
+.same.after{padding:8px 0 24px}
+@media(max-width:760px){.talks{grid-template-columns:1fr;padding:32px 0 0}}
+html[lang=zh] [data-l=en],html[lang=en] [data-l=zh]{display:none!important}
+@media(max-width:760px){.row,.row.flip{grid-template-columns:1fr;gap:32px;padding:48px 0}.row.flip .txt{order:0}.phone{margin:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><img src="img/logo.png" alt=""><b><span data-l="zh">止观</span><span data-l="en">Shikan</span></b></div><span><button id="mode">深色</button> <button id="lang">English</button></span></header>
+
+<section class="row hero">
+    <div class="txt">
+    <div data-l="zh"><h1>从一件小事说起</h1><p>一句让你不太舒服的话，一件拖着没做的事，或者只是今晚的风。不用想清楚再来，止观陪你把它说完整，看看底下还有什么。</p><a class="cta" href="https://apps.apple.com/app/id6758331669">在 App Store 下载</a><small class="avail">免费下载 · 现已在美国和加拿大上线</small></div>
+    <div data-l="en"><h1>Start with<br>something small</h1><p>A remark that stung, a thing you keep putting off, or just the wind tonight. You don't need to have it figured out. Shikan helps you say it in full and see what else is there.</p><a class="cta" href="https://apps.apple.com/app/id6758331669">Download on the App Store</a><small class="avail">Free to download · Available in the US and Canada</small></div>
+  </div>
+  <svg class="pond" viewBox="0 0 300 120" aria-hidden="true">
+    <filter id="wet" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="124"><feTurbulence type="fractalNoise" baseFrequency=".045 .09" numOctaves="4" seed="5"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.1"/></filter>
+    <g class="bloom" filter="url(#wet)"><ellipse cx="150" cy="62" rx="52" ry="17" opacity=".35"/></g>
+    <g class="bloom b2" filter="url(#wet)"><ellipse cx="144" cy="60" rx="32" ry="12" opacity=".5"/></g>
+    <g class="bloom b3" filter="url(#wet)"><ellipse cx="156" cy="64" rx="18" ry="8" opacity=".75"/></g>
+    <ellipse class="ripple" cx="150" cy="62" rx="42" ry="11"/><ellipse class="ripple r2" cx="150" cy="62" rx="66" ry="18"/><ellipse class="ripple r3" cx="150" cy="62" rx="90" ry="25"/>
+    <ellipse class="drop" cx="150" cy="62" rx="3.5" ry="5"/>
+  </svg>
+</section>
+
+
+<h2 class="head"><span data-l="zh">小事底下，常有另一句话</span><span data-l="en">Under a small thing, something else</span></h2>
+<section class="notes talks">
+<div class="note talk"><div data-l="zh"><p class="me">同事请我代班，我又答应了。</p><p class="ask">答应的时候，你在想什么？</p><small>聊了一会儿</small><p class="found">我不是不会拒绝。我是怕她以后就不找我了。</p></div><div data-l="en"><p class="me">A coworker asked me to cover her shift. I said yes again.</p><p class="ask">When you said yes, what were you thinking?</p><small>A little later</small><p class="found">It's not that I can't say no. I'm afraid she'd stop asking me.</p></div></div>
+<div class="note talk"><div data-l="zh"><p class="me">妈妈打来电话，我看着它响完。</p><p class="ask">如果接起来，第一句会说什么？</p><small>聊了一会儿</small><p class="found">“挺好的。”我不是在躲她，是不想再说一遍这句。</p></div><div data-l="en"><p class="me">My mom called. I watched it ring out.</p><p class="ask">If you'd picked up, what would you have said first?</p><small>A little later</small><p class="found">“I'm fine.” I'm not avoiding her. I just don't want to say that again.</p></div></div>
+<div class="note talk"><div data-l="zh"><p class="me">明天就要去旅行，我突然不想去了。</p><p class="ask">是不想去那里，还是不想这样去？</p><small>聊了一会儿</small><p class="found">我想要的不是去哪里，是有人和我一起期待。</p></div><div data-l="en"><p class="me">My trip is tomorrow and suddenly I don't want to go.</p><p class="ask">Is it the place, or going like this?</p><small>A little later</small><p class="found">It was never about where. I wanted someone to look forward to it with.</p></div></div>
+</section>
+
+<h2 class="head"><span data-l="zh">三步帮你停下来、看清楚、试一试</span><span data-l="en">Three ways to pause, look, and try</span></h2>
+
+<section class="row flip" id="reflect">
+  <div class="txt">
+    <div class="tag"><i class="ic-reflect"></i><span data-l="zh">止境</span><span data-l="en">Reflect</span></div>
+    <div data-l="zh"><h2>何所思？</h2><p>止境不替你回答，只帮你想。AI 每次问一个简短的问题，不奉承，不说教；你前后的话对不上，也会直接指出来。想清楚一点了，就可以停下。中途离开也没关系，下次接着聊。</p></div>
+    <div data-l="en"><h2>What's on your mind?</h2><p>Reflect doesn't answer for you. It helps you think. The AI asks one short question at a time, with no flattery and no lectures, and says so when two things you've said don't fit together. Once something is clearer, you can stop. Leaving halfway is fine too: pick up next time.</p></div>
+  </div>
+  <figure class="phone" data-shot="start"></figure>
+</section>
+
+<section class="row observe" id="observe">
+  <div class="txt">
+    <div class="tag"><i class="ic-observe"></i><span data-l="zh">观澜</span><span data-l="en">Observe</span></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="past" aria-selected="true"><span data-l="zh">回望</span><span data-l="en">Past</span></button><button role="tab" data-tab="present" aria-selected="false"><span data-l="zh">此刻</span><span data-l="en">Present</span></button><button role="tab" data-tab="threads" aria-selected="false"><span data-l="zh">线索</span><span data-l="en">Threads</span></button></div>
+    <div class="panels"><div class="panel on" data-tab="past"><p data-l="zh">聊过的事会按月整理成一条时间线。隔一阵回来看，哪些事一直在重复，一目了然。</p><p data-l="en">Your conversations settle into a month-by-month timeline, so you can come back and notice what keeps returning.</p></div><div class="panel" data-tab="present"><p data-l="zh">看看现在的自己：哪几件事其实连在一起，最近又有了什么变化。每一条观察，都能在你说过的话里找到出处。</p><p data-l="en">See where you are now: which things are connected, and what has changed lately. Every observation can be traced back to something you said.</p></div><div class="panel" data-tab="threads"><p data-l="zh">反复出现的模式，会逐条归为线索。点开任意一条线索，可以看到你当时的原话；有时还附一个问题，请你想想有没有例外。</p><p data-l="en">Each recurring pattern becomes a thread. Open any thread to read what you said at the time, sometimes with a question asking whether there's been an exception.</p></div></div>
+  </div>
+  <figure class="phone" data-shot="observe"></figure>
+</section>
+
+<section class="row flip" id="practice">
+  <div class="txt">
+    <div class="tag"><i class="ic-practice"></i><span data-l="zh">行远</span><span data-l="en">Practice</span></div>
+    <div data-l="zh"><h2>且试之</h2><p>对话中想尝试的事，经你确认后存到这里，不设期限，也不打卡。写下尝试时留意到什么，并可从任一记录继续对话。</p></div>
+    <div data-l="en"><h2>Try and see</h2><p>Something you want to try in a conversation is saved here once you agree. No deadlines, no streaks. Write down what you notice, and continue the conversation from any entry.</p></div>
+  </div>
+  <figure class="phone" data-shot="practice"></figure>
+</section>
+
+<h2 class="head"><span data-l="zh">止观和别的有什么不同</span><span data-l="en">How Shikan is different</span></h2>
+<p class="same"><span data-l="zh">同一件小事：同事请我代班，我又答应了。</span><span data-l="en">The same small thing: a coworker asked me to cover her shift, and I said yes again.</span></p>
+<section class="notes talks versus">
+<div class="note"><div data-l="zh"><h3>写日记</h3><dl><dt>当下</dt><dd>你写下“又替人代班了”，然后停住。好像还有什么没写出来，可是已经很累了，就合上了。</dd><dt>几周后</dt><dd>翻回那一页，才会再看到它。</dd><dt>接下来</dt><dd>要不要改变，自己想。</dd></dl></div><div data-l="en"><h3>Journaling</h3><dl><dt>Right then</dt><dd>You write “covered another shift,” then stop. There's more to it, but you can't find the words and you're already tired. You close the notebook.</dd><dt>Weeks later</dt><dd>You see it again if you turn back to that page.</dd><dt>What next</dt><dd>Whether to change anything is yours to work out.</dd></dl></div></div>
+<div class="note"><div data-l="zh"><h3>问 AI 助手</h3><dl><dt>当下</dt><dd>它给你几种得体的拒绝说法。急着回复时，很有用。</dd><dt>几周后</dt><dd>下次遇到，你再问一次。</dd><dt>接下来</dt><dd>照着建议去说。</dd></dl></div><div data-l="en"><h3>Asking an AI assistant</h3><dl><dt>Right then</dt><dd>It gives you a few polite ways to say no. Handy when you need a reply fast.</dd><dt>Weeks later</dt><dd>It happens again, and you ask again.</dd><dt>What next</dt><dd>You use the wording it suggested.</dd></dl></div></div>
+<div class="note ours"><div data-l="zh"><h3>和止观聊</h3><dl><dt>当下</dt><dd>它问你答应时在想什么。你发现，自己是怕她以后不找你了。</dd><dt>几周后</dt><dd>这句话和你没接妈妈电话那次放在了一起：两次，你都没说出真正想说的。</dd><dt>接下来</dt><dd>你决定试一次：先说“我看一下再回你”，再记下那一刻的感觉。</dd></dl></div><div data-l="en"><h3>Talking with Shikan</h3><dl><dt>Right then</dt><dd>It asks what you were thinking when you said yes. You notice you were afraid she'd stop asking.</dd><dt>Weeks later</dt><dd>That line sits next to the time you didn't pick up your mom's call. Both times, you left the real thing unsaid.</dd><dt>What next</dt><dd>You decide to try once: say “let me check and get back to you,” then note how that moment felt.</dd></dl></div></div>
+</section>
+<p class="same after"><span data-l="zh">不用每天来。心里有件小事时，再打开它。</span><span data-l="en">No need to come every day. Open it when something small is on your mind.</span></p>
+
+<h2 class="head"><span data-l="zh">开始之前，你需要知道的事</span><span data-l="en">What to know before you start</span></h2>
+
+<section class="notes">
+  <div class="note wide" id="privacy">
+    <div>
+      <div class="tag txtonly"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></div>
+    <h2 data-l="zh">对话内容如何处理</h2><h2 data-l="en">How conversations are handled</h2>
+      <p data-l="zh">对话记录<em>加密</em>保存。生成回复时，内容会经过我们的服务器和 AI 模型提供商。我们<em>不出售数据、不投放广告、不做跨应用追踪</em>。</p><p data-l="en">Saved conversations are <em>encrypted</em>. To reply, their text passes through our server and an AI model provider. We <em>do not sell data, show ads or track you across apps</em>.</p>
+      <p><a href="privacy/"><span data-l="zh">查看完整隐私政策 →</span><span data-l="en">Read the full privacy policy →</span></a></p>
+    </div>
+    <div class="journey"><ol class="flow">
+      <li><svg class="art you" viewBox="0 0 80 76" aria-hidden="true"><filter id="dry" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter><g filter="url(#dry)"><path d="M41 10c5-.4 8.600 3 8.600 7.800 0 5-3.800 8.400-8.800 8.200-4.800-.2-8-3.600-7.800-8.300.2-4.500 3.400-7.400 8-7.700z"/><path d="M38 29c10-1.500 14 8 16 17 1.600 7.500 6 11.500 15 12.500-8 5-19 6.500-30 6-9-.4-18-1.500-27-5.500 9-1.500 12-6.500 14-14 2.200-8.500 4.500-15 12-16z"/><path d="M9 68c18-2.600 42-1.800 63-.6-20 1.600-44 2.400-63 .6z"/></g></svg><b data-l="zh">你</b><b data-l="en">You</b><small data-l="zh">存下的记录已加密</small><small data-l="en">Saved records are encrypted</small></li>
+      <li><svg class="art srv" viewBox="0 0 80 76" aria-hidden="true"><g filter="url(#dry)"><path d="M20 13c13-1 28-1 40-.3 2.800.2 3.800 1.800 3.800 4.300v6.500c0 2.800-1.400 4-4 4.200-13 .8-27 .8-39.600 0-2.800-.2-4-1.600-4-4.200V17c0-2.600 1.200-3.800 3.800-4z"/><path d="M20 32c13-1 28-1 40-.3 2.800.2 3.800 1.800 3.800 4.300v6.500c0 2.800-1.400 4-4 4.200-13 .8-27 .8-39.600 0-2.800-.2-4-1.600-4-4.200V36c0-2.600 1.200-3.800 3.800-4z"/><path d="M20 51c13-1 28-1 40-.3 2.800.2 3.800 1.800 3.800 4.300v6.500c0 2.800-1.400 4-4 4.200-13 .8-27 .8-39.600 0-2.800-.2-4-1.600-4-4.200V55c0-2.600 1.200-3.800 3.800-4z"/></g><g style="fill:var(--bg)"><circle cx="25" cy="20.5" r="2.400"/><rect x="39" y="19" width="18" height="3" rx="1.500"/><circle cx="25" cy="39.5" r="2.400"/><rect x="39" y="38" width="18" height="3" rx="1.500"/><circle cx="25" cy="58.5" r="2.400"/><rect x="39" y="57" width="18" height="3" rx="1.500"/></g></svg><b data-l="zh">我们的服务器</b><b data-l="en">Our server</b><small data-l="zh">经过，不保存原文</small><small data-l="en">Passes through, not stored</small></li>
+      <li><svg class="art muse" viewBox="0 0 80 76" aria-hidden="true"><g filter="url(#dry)"><path d="M34 19C37.84 34.36 42.64 39.16 58 43C42.64 46.84 37.84 51.64 34 67C30.16 51.64 25.36 46.84 10 43C25.36 39.16 30.16 34.36 34 19Z"/><path d="M60 8C61.92 15.68 64.32 18.08 72 20C64.32 21.92 61.92 24.32 60 32C58.08 24.32 55.68 21.92 48 20C55.68 18.08 58.08 15.68 60 8Z"/><path d="M61 51C62.12 55.48 63.52 56.88 68 58C63.52 59.12 62.12 60.52 61 65C59.88 60.52 58.48 59.12 54 58C58.48 56.88 59.88 55.48 61 51Z"/></g></svg><b data-l="zh">AI 模型</b><b data-l="en">AI model</b><small>Muse</small></li>
+    </ol></div>
+  </div>
+  <div class="note" id="support">
+    <div class="tag txtonly"><span data-l="zh">寻求支持</span><span data-l="en">Support</span></div>
+    <h2 data-l="zh">不是医生，<br>也不是咨询师</h2><h2 data-l="en">Not a doctor or a therapist</h2>
+    <p data-l="zh">止观用于梳理思绪，<em>不能代替专业帮助</em>。情绪难以承受时，请联系专业人士。菜单的「寻求支持资源」列有美国和加拿大的求助电话。</p><p data-l="en">Shikan helps you sort out your thoughts. It <em>is no substitute for professional help</em>. If things feel overwhelming, please contact a professional. “Crisis support” in the menu lists US and Canada numbers.</p>
+  </div>
+  <div class="note">
+    <div class="tag txtonly"><span data-l="zh">帮助与反馈</span><span data-l="en">Help & feedback</span></div>
+    <h2 data-l="zh">有疑问，<br>菜单里随时可以问</h2><h2 data-l="en">Help is in the menu</h2>
+    <p data-l="zh">在应用内即可了解止观的<em>使用方法与设计思路</em>，也可以将问题和建议直接提交给开发者。</p><p data-l="en">Learn <em>how Shikan works and why it is designed this way</em> inside the app, or send questions and suggestions straight to the developers.</p>
+  </div>
+</section>
+
+<div class="close">
+  <div data-l="zh"><h2>今天有什么小事，还留在心里？</h2><a class="cta" href="https://apps.apple.com/app/id6758331669">在 App Store 下载</a><small class="avail">免费下载 · 现已在美国和加拿大上线</small></div>
+  <div data-l="en"><h2>What small thing is still on your mind today?</h2><a class="cta" href="https://apps.apple.com/app/id6758331669">Download on the App Store</a><small class="avail">Free to download · Available in the US and Canada</small></div>
+</div>
+<footer class="foot">
+  <div class="cols">
+    <div class="who"><div class="mk"><img src="img/logo.png" alt=""><span data-l="zh">止观</span><span data-l="en">Shikan</span></div>
+      <p><span data-l="zh">一个帮你理清头绪的地方</span><span data-l="en">A place to think things through</span></p></div>
+    <nav><h3><span data-l="zh">产品</span><span data-l="en">Product</span></h3><a href="#reflect"><span data-l="zh">止境</span><span data-l="en">Reflect</span></a><a href="#observe"><span data-l="zh">观澜</span><span data-l="en">Observe</span></a><a href="#practice"><span data-l="zh">行远</span><span data-l="en">Practice</span></a></nav>
+    <nav><h3><span data-l="zh">支持</span><span data-l="en">Support</span></h3><a href="privacy/"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></a><a href="#support"><span data-l="zh">寻求支持</span><span data-l="en">Getting support</span></a><a href="mailto:info@luci-lab.com"><span data-l="zh">联系我们</span><span data-l="en">Contact us</span></a></nav>
+    <nav><h3><span data-l="zh">公司</span><span data-l="en">Company</span></h3><a href="../#/about"><span data-l="zh">关于 Luci Lab</span><span data-l="en">About Luci Lab</span></a><a href="../#/"><span data-l="zh">Luci Lab 首页</span><span data-l="en">Luci Lab home</span></a></nav>
+  </div>
+  <div class="legal">
+    <p><span data-l="zh">止观不是医疗或心理咨询服务。页面中的人物与对话均为虚构示例。</span><span data-l="en">Shikan is not a medical or counselling service. People and conversations on this page are fictional examples.</span></p>
+    <p>© 2026 Luci Lab · 8 The Green, Suite B, Dover, Delaware 19901</p>
+  </div>
+</footer>
+</div>
+<script src="screens.js?v=19"></script>
+<script>
+const root=document.documentElement, btn=document.getElementById('lang'), mb=document.getElementById('mode');
+const q=new URLSearchParams(location.search);
+// English and dark unless the link says otherwise or the visitor has switched before.
+const pref=k=>q.get(k)||localStorage.getItem('shikan-'+k);
+let dark=pref('mode')!=='light';
+function set(l){
+  root.lang=l; btn.textContent=l==='zh'?'English':'中文';
+  root.classList.toggle('dark',dark);
+  mb.textContent=l==='zh'?(dark?'浅色':'深色'):(dark?'Light':'Dark');
+  const m=dark?'dark':'light';
+  document.querySelectorAll('a[href^="privacy/"]').forEach(a=>a.setAttribute('href','privacy/?lang='+l));
+  document.querySelectorAll('.phone').forEach(f=>f.dataset.shot==='observe'?showTour(f,f.closest('section'),`${l}_${m}`):showScreen(f,`${f.dataset.shot}_${l}_${m}`));
+}
+btn.onclick=()=>{const l=root.lang==='zh'?'en':'zh';localStorage.setItem('shikan-lang',l);set(l)};
+mb.onclick=()=>{dark=!dark;localStorage.setItem('shikan-mode',dark?'dark':'light');set(root.lang)};
+set(pref('lang')==='zh'?'zh':'en');
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Shikan 止观</title>
+<meta name="description" content="How Shikan handles your conversations and data.">
+<link rel="canonical" href="https://luci-lab.com/shikan/privacy/">
+<link rel="icon" href="../img/logo.png">
+<style>
+@font-face{font-family:PuHuiTi;font-weight:300;font-display:swap;src:url(../fonts/puhuiti-300.woff2?v=ecf6c6f7) format("woff2")}
+@font-face{font-family:PuHuiTi;font-weight:400 700;font-display:swap;src:url(../fonts/puhuiti-400.woff2?v=2922f714) format("woff2")}
+:root{--bg:#f5f5f0;--card:#ecece6;--ink:#3a3a3a;--mute:#77776f;--line:#dcdcd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 PuHuiTi,-apple-system,"PingFang SC",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:40px;height:40px;border-radius:9px;display:block}
+header b{font-weight:300;font-size:24px;line-height:1;letter-spacing:0;color:rgba(64,64,64,.75)}html.dark header b{font-weight:400;color:rgba(255,255,255,.6)}
+button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);border-radius:99px;padding:4px 14px;color:var(--ink);cursor:pointer}
+h1{font-size:clamp(32px,4.4vw,46px);font-weight:300;line-height:1.25}
+h1{margin-bottom:18px}h1,p{text-wrap:pretty}
+h2{font-size:30px;font-weight:300;margin-bottom:14px}
+p{color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:center;padding:72px 0}
+.row.flip{grid-template-columns:300px 1fr}.row.flip .txt{order:2}
+.cta{display:inline-block;margin-top:28px;padding:10px 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:15px}
+.phone{width:300px;border:9px solid #222;border-radius:46px;overflow:hidden;background:var(--bg);position:relative;box-shadow:0 24px 60px -30px #0006}
+.phone .screen{aspect-ratio:393/852;position:relative;overflow:hidden}
+.app{width:393px;height:852px;position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.72))}
+.layer{position:absolute;inset:0;opacity:0;overflow:hidden;background:var(--bg)}
+.layer i,.layer b,.layer s,.layer u,.layer img,.layer p{position:absolute;margin:0;padding:0;font-style:normal;text-decoration:none;box-sizing:border-box}
+.layer b{font-family:PuHuiTi,sans-serif;white-space:pre}.layer s{overflow:hidden}.layer div{position:absolute;left:0;top:0}
+.layer p{font-family:PuHuiTi,sans-serif;text-align:left}.layer p.typing::after{content:"";display:inline-block;width:2px;height:1.1em;vertical-align:-.2em;background:#9babb8}
+.app .finger{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;clip-path:circle(41%);scale:1.2;opacity:0;pointer-events:none;z-index:2}
+@font-face{font-family:MaterialIcons;src:url(../fonts/icons.woff2)}
+.phone::before{z-index:3;content:"";position:absolute;top:9px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:99px;background:#222}
+.phone span{z-index:3;font-family:-apple-system,sans-serif;position:absolute;top:10px;left:26px;font-size:12px;font-weight:600}
+.notes{display:grid;grid-template-columns:1fr 1fr;margin-bottom:28px}
+.note{padding:72px 48px 72px 0}
+.note+.note:last-child{border-left:1px solid var(--line);padding:72px 0 72px 48px}
+.note.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-right:0}
+.note p+p,.note p~p{margin-top:12px}
+.note h2{text-wrap:balance}
+.note em{font-style:normal;color:var(--ink)}
+.note a{color:inherit;text-underline-offset:3px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.flow li{position:relative;padding-top:30px}
+.flow li::before{content:"";position:absolute;top:5px;left:50%;width:11px;height:11px;margin-left:-6px;border-radius:50%;background:var(--ink)}
+.flow li:last-child::before{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.flow li+li::after{content:"";position:absolute;top:10px;right:calc(50% + 14px);width:calc(100% - 28px);height:1px;background:var(--line)}
+.flow b{display:block;font-weight:400;font-size:15px}.flow small{display:block;color:var(--mute);font-size:13px;line-height:1.6;padding:2px 8px 0}
+.notes{gap:20px;padding:72px 0;margin-bottom:0}
+.note,.note+.note:last-child{display:flex;flex-direction:column;align-items:flex-start;padding:32px;border:1px solid var(--line);border-radius:20px}
+.note.wide{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:32px;border:1px solid var(--line)}
+.note h2{font-size:23px;line-height:1.45}.note p{font-size:15px}
+.note .flow b{font-size:14px}.note .flow small{font-size:12px;padding:2px 4px 0;text-wrap:balance}
+.journey{position:relative;width:100%}
+.note .flow li{padding-top:108px}.note .flow li::before{top:87px}.note .flow li+li::after{top:92px}
+.art{position:absolute;top:0;left:50%;width:80px;height:76px;margin-left:-40px;overflow:visible;fill:var(--ink)}
+.art,.flow li::before{transform-origin:50% 60%}
+@media(prefers-reduced-motion:no-preference){
+.flow li>*,.flow li::before{animation:turn 10.5s ease-in-out infinite}
+.art{animation:turn 10.5s ease-in-out infinite,breathe 10.5s ease-in-out infinite!important}
+.flow li:nth-child(2),.flow li:nth-child(2)::before,.flow li:nth-child(2) *{animation-delay:-7s!important}
+.flow li:nth-child(3),.flow li:nth-child(3)::before,.flow li:nth-child(3) *{animation-delay:-3.500s!important}}
+@keyframes turn{0%{opacity:.22}8%,29%{opacity:1}37%,100%{opacity:.22}}
+@keyframes breathe{0%{transform:scale(1)}10%{transform:scale(1.035)}17%{transform:scale(1.008)}25%{transform:scale(1.035)}35%,100%{transform:scale(1)}}
+@media(max-width:760px){.notes{grid-template-columns:1fr;gap:16px;padding:48px 0}.note,.note.wide,.note+.note:last-child{padding:24px}.note.wide{grid-template-columns:1fr;gap:28px}}
+.tabs{display:flex;gap:28px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{position:relative;border:0;border-radius:0;padding:0 0 6px;font-size:30px;font-weight:300;line-height:1.75;color:var(--mute);opacity:.55;transition:color .7s ease,opacity .7s ease}
+.tabs button[aria-selected=true]{color:var(--ink);opacity:1}
+html.dark .tabs button{font-weight:400}
+.tabs button::after{content:"";position:absolute;left:50%;width:20px;margin-left:-10px;bottom:0;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.tabs button.run::after{animation:fill var(--lasts,5s) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.panels{display:grid}.panel{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .7s ease,visibility .7s}.panel.on{visibility:visible;opacity:1}
+h2.head{text-align:center;margin:0;padding:72px 0 0;font-size:clamp(32px,4.4vw,46px);line-height:1.25;text-wrap:balance}
+.row.hero{padding-bottom:0}.hero .pond{margin:16px auto -34px}.hero+h2.head{padding-top:8px}
+.close{text-align:center;padding:24px 0 96px}.close h2{margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.25;text-wrap:balance}.close .cta{margin-top:28px}
+.foot{margin-top:24px;padding:48px 0 40px;text-align:left;font-size:14px;line-height:1.7;color:var(--mute)}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot .mk{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--ink)}.foot .mk img{width:40px;height:40px;border-radius:9px;display:block}
+.foot p{margin:10px 0 0}
+.foot h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.foot nav a{display:block;width:fit-content;padding:4px 0;color:inherit;text-decoration:none}.foot nav a:hover{color:var(--ink)}
+.foot .legal{margin-top:48px;font-size:12px;text-align:center}.foot .legal p{margin-top:4px}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr 1fr 1fr;gap:28px 16px}.foot .who{grid-column:1/-1}}
+html.dark{--bg:#161616;--card:#222220;--ink:#e4e4de;--mute:#9a9a92;--line:#33332f;color-scheme:dark}
+.row.hero{grid-template-columns:1fr;text-align:center;padding:72px 0 96px;row-gap:0}.hero .txt{max-width:640px;margin:auto}
+.pond{display:block;width:100%;max-width:300px;height:auto;margin:40px auto 0;overflow:visible;color:#14140f;fill:currentColor}
+html.dark .pond{color:#deded6}
+.pond .drop,.pond .bloom,.pond .ripple{transform-origin:150px 62px}
+.pond .ripple{fill:none;stroke:currentColor;stroke-width:.9;opacity:.25}
+.pond .drop{opacity:0}.pond .bloom{opacity:.3}
+@media(prefers-reduced-motion:no-preference){
+.pond .drop{animation:fall 7s cubic-bezier(.5,0,1,1) infinite both}
+.pond .ripple{opacity:0;animation:ripple 7s ease-out infinite}.pond .r2{animation-delay:.4s}.pond .r3{animation-delay:.8s}
+.pond .bloom{opacity:0;animation:bloom 7s cubic-bezier(.2,.6,.4,1) infinite}.pond .b2{animation-delay:.25s}.pond .b3{animation-delay:.55s}}
+@keyframes fall{0%{transform:translateY(-52px) scale(.6,1.3);opacity:0}4%{opacity:1}12%{transform:none;opacity:1}13.5%,100%{transform:none;opacity:0}}
+@keyframes ripple{0%,12%{transform:scale(.1);opacity:0}16%{opacity:.5}55%,100%{transform:scale(1.15);opacity:0}}
+@keyframes bloom{0%,12%{transform:scale(.15);opacity:0}15%{opacity:.85}45%{opacity:.45}88%,100%{transform:scale(1);opacity:0}}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 13px;border-radius:99px;background:#e2e2da;font-size:15px;line-height:1;margin-bottom:20px}
+html.dark .tag{background:#2f2f2c}
+.tag.txtonly{padding-left:16px}
+.tag i{width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic-reflect{--i:url(../img/tab_reflect_filled.png)}
+.ic-observe{--i:url(../img/tab_observe_filled.png)}
+.ic-practice{--i:url(../img/tab_practice_filled.png)}
+.row .txt h2{margin-bottom:12px}
+html.dark h1,html.dark h2{font-weight:400}
+html.dark .phone{border-color:#44443f;box-shadow:0 0 0 1px #6c6c64,0 30px 60px -24px #000,0 0 90px -12px rgba(228,228,215,.13)}html.dark .phone::before{background:#000}
+html[lang=zh] [data-l=en],html[lang=en] [data-l=zh]{display:none!important}
+@media(max-width:760px){.row,.row.flip{grid-template-columns:1fr;gap:32px;padding:48px 0}.row.flip .txt{order:0}.phone{margin:auto}}
+.doc{max-width:680px;margin:0 auto;padding:48px 0 96px}.doc h1{font-size:34px}
+.doc h2{font-size:19px;margin:40px 0 8px}.doc p{font-size:15px}.doc p+p{margin-top:12px}
+.doc em{font-style:normal;color:var(--ink)}.doc a{color:inherit;text-underline-offset:3px}
+.brand{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="../"><img src="../img/logo.png" alt=""><b><span data-l="zh">止观</span><span data-l="en">Shikan</span></b></a><span><button id="mode">深色</button> <button id="lang">English</button></span></header>
+<main class="doc">
+<h1 data-l="zh">隐私政策</h1><h1 data-l="en">Privacy policy</h1>
+<h2 data-l="zh">对话内容</h2><h2 data-l="en">Conversations</h2>
+<p data-l="zh">生成回复和整理记录时，对话会以可读形式<em>经过</em>我们的服务器，发送给 AI 模型提供商（目前为 <a href="https://dev.meta.ai/legal/commitments">Muse</a>）。我们承诺<em>不保存</em>经过服务器的原文。已保存的记录全部<em>加密</em>，我们无法查看。</p><p data-l="en">To reply and organize your records, conversations <em>pass through</em> our server in readable form to an AI model provider (currently <a href="https://dev.meta.ai/legal/commitments">Muse</a>). We promise <em>not to store</em> that text. Saved records are all <em>encrypted</em>. We cannot read them.</p>
+<h2 data-l="zh">例外：帮助对话和反馈</h2><h2 data-l="en">The exception: help chat and feedback</h2>
+<p data-l="zh"><em>帮助对话和反馈消息不加密</em>，以便我们阅读并改进应用。无需姓名、邮箱或手机号。</p><p data-l="en"><em>Help chat and feedback messages are not encrypted</em>, so we can read them and improve the app. No name, email or phone number is needed.</p>
+<h2 data-l="zh">我们还会处理的数据</h2><h2 data-l="en">Other data we handle</h2>
+<p data-l="zh">应用版本、系统平台、推送令牌、用量、购买交易号、IP 地址（防滥用），以及你主动上传的诊断日志。</p><p data-l="en">App version, platform, a push notification token, usage amounts, purchase transaction IDs, IP address (to prevent abuse), and diagnostic logs if you choose to upload them.</p>
+<h2 data-l="zh">服务提供方</h2><h2 data-l="en">Service providers</h2>
+<p data-l="zh">服务由 Google Cloud 与 Firebase 承载，购买与密钥备份经由 Apple，反馈邮件经由 Resend。我们不出售数据，不投放广告，不做跨应用追踪。</p><p data-l="en">The service runs on Google Cloud and Firebase, purchases and key backup go through Apple, and feedback email through Resend. We do not sell data, show ads or track you across apps.</p>
+<h2 data-l="zh">保存与删除</h2><h2 data-l="en">Keeping and deleting</h2>
+<p data-l="zh">记录会保存到你删除为止。在应用菜单的「隐私」页可以删除账户和全部记录，立即生效；购买交易记录会保留，但与你的账户解除关联。也可以发邮件到 <a href="mailto:shikan@luci-lab.com">shikan@luci-lab.com</a>。</p><p data-l="en">Records are kept until you delete them. The Privacy screen in the app menu deletes your account and all records, effective immediately; purchase transaction records are kept but no longer linked to your account. You can also email <a href="mailto:shikan@luci-lab.com">shikan@luci-lab.com</a>.</p>
+<h2 data-l="zh">其他</h2><h2 data-l="en">Other</h2>
+<p data-l="zh">仅供 18 岁以上成年人使用。运营者：Luci Lab LLC。更新于 2026-12-22。</p><p data-l="en">For adults (18+). Operated by Luci Lab LLC. Updated 2026-12-22.</p>
+</main>
+</div>
+<script>
+const root=document.documentElement, btn=document.getElementById('lang'), mb=document.getElementById('mode');
+const q=new URLSearchParams(location.search);
+// English and dark unless the link says otherwise or the visitor has switched before.
+const pref=k=>q.get(k)||localStorage.getItem('shikan-'+k);
+let dark=pref('mode')!=='light';
+function set(l){
+  root.lang=l; btn.textContent=l==='zh'?'English':'中文';
+  root.classList.toggle('dark',dark);
+  mb.textContent=l==='zh'?(dark?'浅色':'深色'):(dark?'Light':'Dark');
+  document.querySelector('.brand').setAttribute('href','../?lang='+l);
+  const m=dark?'dark':'light';
+}
+btn.onclick=()=>{const l=root.lang==='zh'?'en':'zh';localStorage.setItem('shikan-lang',l);set(l)};
+mb.onclick=()=>{dark=!dark;localStorage.setItem('shikan-mode',dark?'dark':'light');set(root.lang)};
+set(pref('lang')==='zh'?'zh':'en');
+</script>
+</body>
+</html>
